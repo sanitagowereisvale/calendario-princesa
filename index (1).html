@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b51f4b">
+<title>24 días para ti ❤️</title>
+<style>
+:root{--rose:#f8c9d7;--pink:#ffe8ef;--red:#a9163e;--deep:#6f102d;--cream:#fff9f7;--gold:#d8a45c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--deep);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 10%,#fff 0 3%,transparent 25%),linear-gradient(145deg,#ffe7ef,#f7bfd0 55%,#f9dce4);overflow-x:hidden}
+body:before{content:"♥  ♡  ♥  ♡  ♥";position:fixed;inset:0;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;color:#b51f4b12;font-size:clamp(35px,8vw,90px);pointer-events:none;z-index:-1}
+main{width:min(960px,92%);margin:auto;padding:38px 0 55px}
+.hero{text-align:center;padding:24px 14px 30px}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:700 11px Arial,sans-serif;color:#a43b5a}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.04;margin:12px 0;color:var(--red);font-weight:normal}
+.subtitle{font-size:clamp(16px,3vw,20px);margin:0 auto;max-width:600px;line-height:1.5}
+.to{display:inline-block;margin-top:17px;padding:9px 18px;border:1px solid #d98ca5;border-radius:30px;background:#fff8;color:#8d2145;font:italic 16px Georgia}
+.progress-wrap{max-width:540px;margin:0 auto 28px;text-align:center;font:13px Arial,sans-serif;color:#82324c}
+.progress{height:9px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e77d9d,#a9163e);border-radius:20px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.door{position:relative;min-height:132px;border:1px solid #e9a9bb;border-radius:17px;background:linear-gradient(150deg,#fff9fa,#ffdce6);box-shadow:0 7px 17px #8f24401c;color:var(--red);cursor:pointer;padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:transform .18s,box-shadow .18s}
+.door:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 12px 22px #8f24402b}
+.door:disabled{cursor:not-allowed;filter:saturate(.65);opacity:.75}
+.door .num{font:700 25px Arial,sans-serif}
+.door .heart{font-size:23px}
+.door .hint{font:12px Arial,sans-serif;color:#8f4560}
+.door.special{background:linear-gradient(145deg,#fff1d6,#f7c1ce);border:2px solid var(--gold)}
+.door.opened{background:linear-gradient(145deg,#fff,#f8c9d7)}
+.door.locked .hint{color:#9c7180}
+.note{text-align:center;margin:23px auto 0;max-width:640px;font:13px/1.6 Arial,sans-serif;color:#84445a}
+footer{text-align:center;margin-top:30px;color:#9a4c65;font-size:14px}
+.modal{position:fixed;inset:0;background:#3d0b20a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}
+.letter{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#fffdfb,#fff0f4);border:2px solid #e8a2b6;border-radius:22px;padding:30px 25px 25px;box-shadow:0 20px 70px #31081855;text-align:center}
+.close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#9d3152;font:26px Arial;cursor:pointer}
+.letter .day{font:700 11px Arial,sans-serif;letter-spacing:2px;color:#a44a66;text-transform:uppercase}
+.letter h2{font-size:30px;font-weight:normal;color:var(--red);margin:10px 0 18px}
+.letter p{font-size:18px;line-height:1.65;white-space:pre-line;margin:0;color:#653044}
+.stamp{font-size:27px;margin-top:20px}
+.small{font:12px Arial,sans-serif;color:#986174;margin-top:20px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.door{min-height:112px}.door .num{font-size:22px}.door .hint{font-size:11px}main{padding-top:22px}.letter{padding:28px 19px 22px}.letter p{font-size:17px}}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Un diciembre lleno de amor</div>
+    <h1>24 días para ti ♥</h1>
+    <p class="subtitle">Cada sobre guarda un pedacito de mi corazón.<br>Abre uno nuevo cada día, mi princesa.</p>
+    <div class="to">for my little pretty princess ♡</div>
+  </header>
+  <section class="progress-wrap" aria-live="polite">
+    <div id="progressText">0 de 24 cartitas descubiertas</div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div id="dateText"></div>
+  </section>
+  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <p class="note">Un sobre nuevo se abre cada día del 1 al 24 de diciembre de 2026. Si llegas antes, tendrás que esperar un poquito… porque las sorpresas también saben hacerse esperar. 💗</p>
+  <footer>Hecho con mucho amor, solo para ti. ♥</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <article class="letter">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="day" id="letterDay"></div>
+    <h2 id="letterTitle"></h2>
+    <p id="letterBody"></p>
+    <div class="stamp">♡</div>
+    <div class="small">Con muchísimo amor, para mi persona favorita.</div>
+  </article>
+</div>
+<script>
+const letters = [
+["El comienzo","Mi amor, quería hacerte algo diferente para recordarte lo mucho que te quiero. Durante estos 24 días quiero regalarte un pedacito de mi corazón. Espero que cada carta te saque una sonrisa, porque tú eres una de mis razones favoritas para sonreír. ❤️"],
+["Tus ojitos","No sé si alguna vez te has dado cuenta, pero tus ojos son de mis cosas favoritas. Podría pasar muchísimo tiempo mirándolos y aun así nunca me cansaría."],
+["Vale por una comida 🍕","🎟️ VALE POR UNA COMIDA DE TU ELECCIÓN.\n\nTú eliges qué comer, yo invito. No importa si es pizza, hamburguesas, tacos o algo que se te antoje. Hoy toca consentirte."],
+["Mi niña bonita","Eres hermosa, pero no solamente por fuera. Me encanta tu forma de ser, tu inteligencia, tu ternura y esa manera tan especial que tienes de hacerme feliz."],
+["Un abrazo infinito","🎟️ VALE POR ABRAZOS ILIMITADOS.\n\nPuedes reclamar todos los abrazos que quieras. No hay límite, no hay horario y nunca se rechazan. ❤️"],
+["Mi lugar favorito","Mi lugar favorito no es un sitio, es estar contigo. No importa dónde estemos ni qué estemos haciendo, mientras esté a tu lado todo se siente mejor."],
+["Diez razones","1. Tus ojos.\n2. Tu sonrisa.\n3. Tu cabello.\n4. Tu voz.\n5. Tu inteligencia.\n6. Tu ternura.\n7. Tus abrazos.\n8. Tus besos.\n9. Tu forma de quererme.\n10. Simplemente tú."],
+["Una cita sorpresa 🎟️","VALE POR UNA CITA ORGANIZADA POR MÍ.\n\nTú solamente tienes que arreglarte y estar lista. Yo me encargo de planear una salida bonita para los dos."],
+["Cuando estés triste","Mi amor, si algún día tienes uno de esos días difíciles, recuerda que no tienes que poder con todo tú solita. Quiero escucharte, abrazarte y acompañarte. No estás sola. ❤️"],
+["Lo que provocas en mí","Tienes una forma de hacerme sentir cosas que no sé explicar. A veces basta con un mensaje tuyo para cambiar completamente mi día. No sabes lo feliz que me haces."],
+["Día de princesa 👑","🎟️ VALE POR UN DÍA DE CONSENTIRTE.\n\nHoy tú eliges qué hacemos. Te voy a consentir, escuchar y hacer sentir especial. Porque si alguien merece que la traten bonito, eres tú."],
+["Gracias","Gracias por cada beso, cada abrazo, cada risa y cada momento. Gracias por elegirme y permitirme formar parte de tu vida. No sabes cuánto valoro tenerte."],
+["Mi recuerdo favorito","Hay momentos contigo que quisiera guardar en una cajita para poder repetirlos cuando quiera. Y lo más bonito es que todavía nos faltan muchísimos recuerdos por crear."],
+["Noche de películas 🍿","🎟️ VALE POR UNA NOCHE DE PELÍCULAS.\n\nPelícula a tu elección, comida rica, cobijita, muchos abrazos y cero preocupaciones."],
+["Mañana es especial","Mañana cumplimos nueve meses juntos y no puedo evitar sentirme afortunado. Nueve meses de tener a una niña maravillosa a mi lado. Si pudiera regresar el tiempo, volvería a elegirte."],
+["¡Nuestros 9 meses! ❤️","Felices nueve meses, mi amor.\n\nNo sabes lo feliz que me hace compartir mi vida contigo. Gracias por estos nueve meses de cariño, besos, risas y momentos inolvidables. Me encanta la persona que eres y me encanta poder llamarte mi novia. Quiero seguir creando recuerdos contigo, seguir conociéndote y seguir enamorándome de ti. Te amo muchísimo, mi niña. ❤️"],
+["Mi promesa","No te prometo que todo será perfecto, pero sí prometo esforzarme, escucharte, respetarte y cuidar lo bonito que estamos construyendo juntos."],
+["Masaje relajante 💆🏻‍♀️","🎟️ VALE POR UN MASAJE RELAJANTE.\n\nTú eliges cuánto dura y yo me encargo de consentirte. Hoy no tienes que preocuparte por nada."],
+["Tu inteligencia","Admiro muchísimo lo inteligente que eres. Me encanta escucharte hablar, conocer tus ideas y ver todo lo que eres capaz de lograr. Nunca dudes de lo increíble que eres."],
+["Una aventura 🎡","🎟️ VALE POR UNA SALIDA A UN LUGAR NUEVO.\n\nPodemos ir a un lugar que nunca hayamos visitado. La aventura la elegimos juntos, pero las ganas de estar contigo ya las tengo."],
+["Mi deseo","Si pudiera pedir un deseo para nosotros, sería que nunca nos falten motivos para reír, abrazarnos, apoyarnos y seguir eligiéndonos."],
+["Cuando me extrañes","Si algún día me extrañas, vuelve a leer esta carta y recuerda que hay alguien que piensa en ti, que sonríe al recordar tu carita y que tiene muchísimas ganas de volver a abrazarte."],
+["Un día de consentirte 🥰","🎟️ VALE POR UN DÍA DE CONSENTIRTE.\n\nElige tres cosas que quieras hacer conmigo y trataré de cumplirlas. ¡Hoy la jefa eres tú!"],
+["Mi regalo favorito","De todos los regalos que podría recibir, ninguno se compara con haberte encontrado. Gracias por ser tú, por quererme y por hacer tan bonitos mis días. Espero que esta Navidad sea una de muchas que podamos compartir.\n\nTe amo muchísimo, mi niña. Y si tuviera que volver a empezar nuestra historia, volvería a buscarte a ti. ❤️"]
+];
+const start = new Date(2026,11,1);
+const today = new Date();
+today.setHours(0,0,0,0);
+const day = today.getFullYear()===2026 && today.getMonth()===11 ? today.getDate() : (today < start ? 0 : (today > new Date(2026,11,24) ? 24 : 0));
+const calendar = document.getElementById('calendar');
+let opened = 0;
+letters.forEach((letter,i)=>{
+  const n=i+1, unlocked=n<=day;
+  const btn=document.createElement('button');
+  btn.className='door '+(unlocked?'opened':'locked')+(n===16?' special':'');
+  btn.disabled=!unlocked;
+  btn.innerHTML=`<span class="heart">${unlocked?'♥':'♡'}</span><span class="num">${String(n).padStart(2,'0')}</span><span class="hint">${unlocked?'Abrir cartita':'Se abre el '+n+' dic.'}</span>`;
+  btn.addEventListener('click',()=>showLetter(n));
+  calendar.appendChild(btn);
+  if(unlocked) opened++;
+});
+document.getElementById('progressText').textContent=`${opened} de 24 cartitas descubiertas`;
+document.getElementById('progressBar').style.width=(opened/24*100)+'%';
+const dateText=document.getElementById('dateText');
+if(day===0) dateText.textContent='La primera cartita se abre el 1 de diciembre de 2026 💌';
+else if(day<24) dateText.textContent=`Hoy puedes abrir hasta la cartita ${day}. ¡Vuelve mañana por la siguiente!`;
+else dateText.textContent='¡Ya puedes abrir las 24 cartitas! Feliz Navidad, princesa. ❤️';
+function showLetter(n){
+  const [title,body]=letters[n-1];
+  document.getElementById('letterDay').textContent=`Cartita ${n} de 24`;
+  document.getElementById('letterTitle').textContent=title;
+  document.getElementById('letterBody').textContent=body;
+  document.getElementById('modal').classList.add('show');
+}
+function closeLetter(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('close').addEventListener('click',closeLetter);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter()});
+</script>
+</body>
+</html>
